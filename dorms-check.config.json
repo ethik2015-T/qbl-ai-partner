@@ -1,0 +1,15 @@
+{
+  "app": {
+    "name": "질문기반수업 AI 설계 파트너",
+    "url": "https://ethik2015-t.github.io/qbl-ai-partner/",
+    "stack": "Vite"
+  },
+  "tracks": [
+    "security"
+  ],
+  "edzipCase": null,
+  "teacher": {
+    "dormsHandle": ""
+  },
+  "ownershipConfirmed": true
+}

@@ -51,10 +51,8 @@ function highlightNeeds(root) {
 }
 
 export function mdToFragment(md) {
-  const html = DOMPurify.sanitize(marked.parse(md || ''), { USE_PROFILES: { html: true } });
-  const tpl = document.createElement('template');
-  tpl.innerHTML = html;
-  const root = tpl.content;
+  // 정화된 결과를 문서 조각으로 바로 받는다(innerHTML 대입 없음)
+  const root = DOMPurify.sanitize(marked.parse(md || ''), { USE_PROFILES: { html: true }, RETURN_DOM_FRAGMENT: true });
   for (const t of root.querySelectorAll('table')) {
     const wrap = document.createElement('div');
     wrap.className = 'table-wrap';
