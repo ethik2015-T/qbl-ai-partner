@@ -43,7 +43,10 @@ export function buildSystem(level, files, pasted) {
 // 마지막 메시지에 캐시 표시를 달아 긴 대화의 앞부분을 다시 계산하지 않게 한다.
 export function buildMessages(msgs) {
   const out = [];
-  for (const m of msgs) {
+  const list = [...msgs];
+  // 요청은 늘 선생님 메시지로 끝나야 한다(끝에 AI 답변이 오면 API가 이어쓰기로 받아들여 거절한다)
+  while (list.length && list.at(-1).role === 'assistant') list.pop();
+  for (const m of list) {
     if (!m.content || !m.content.trim()) continue;
     const last = out[out.length - 1];
     if (last && last.role === m.role) last.content += '\n\n' + m.content;

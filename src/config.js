@@ -6,17 +6,17 @@ export const CONFIG = {
   consoleKeyUrl: 'https://console.anthropic.com/settings/keys',
 
   models: [
-    { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 (기본 · 품질 최우선)' },
-    { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (빠르고 비용이 절반)' },
-    { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (가장 저렴 · 간단한 확인용)' },
+    { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (기본)' },
+    { id: 'claude-opus-5-5', label: 'Claude Opus 5.5' },
+    { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5' },
   ],
-  defaultModel: 'claude-opus-5-5',
+  defaultModel: 'claude-sonnet-5-5',
   effort: 'medium',
   maxTokens: 32000,
 
   refsCharLimit: 45000,
   // 대화가 이만큼(글자 수) 길어지면 "확정된 내용 정리"를 권한다.
-  longConversationChars: 400000,
+  longConversationChars: 150000,
 
   storageKey: 'qbl-partner-v2',
   settingsKey: 'qbl-partner-settings',

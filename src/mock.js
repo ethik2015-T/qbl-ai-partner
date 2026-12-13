@@ -108,6 +108,7 @@ function pick(messages) {
     const status = Number(text.match(/오류(\d{3})/)[1]);
     throw Object.assign(new Error(status === 400 ? 'Your credit balance is too low' : `mock error ${status}`), { status });
   }
+  if (/부분오류/.test(text)) return { text: `[STEP 4/9 · 질문기반 수업 설계]\n여기까지 받은 뒤 연결이 끊깁니다.`, stop: 'end_turn', failStatus: 529 };
   if (/긴답변/.test(text)) return { text: `[STEP 4/9 · 질문기반 수업 설계]\n` + '긴 답변을 천천히 보여 줍니다. '.repeat(400), stop: 'end_turn' };
   if (/끊김/.test(text)) return { text: `[STEP 4/9 · 질문기반 수업 설계]\n답변이 중간에`, stop: 'max_tokens' };
   if (/수정/.test(text)) return { text: STEP7_REVISED, stop: 'end_turn' };
@@ -123,12 +124,14 @@ function pick(messages) {
 }
 
 export async function mockStream({ messages, signal, onText }) {
-  const { text, stop } = pick(messages);
+  globalThis.__mockRequests = [...(globalThis.__mockRequests || []), messages]; // 시험 확인용 기록
+  const { text, stop, failStatus } = pick(messages);
   await new Promise((r) => setTimeout(r, 400)); // "생각하는 중" 표시 확인용
   for (let i = 0; i < text.length; i += 6) {
     if (signal?.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
     onText(text.slice(i, i + 6));
     await new Promise((r) => setTimeout(r, 8));
   }
+  if (failStatus) throw Object.assign(new Error(`mock error ${failStatus}`), { status: failStatus });
   return { stopReason: stop };
 }

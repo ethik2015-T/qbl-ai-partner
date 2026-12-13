@@ -101,13 +101,15 @@ export function clearKey() {
 export function loadSettings() {
   try {
     const s = JSON.parse(localStorage.getItem(CONFIG.settingsKey)) || {};
-    return { model: CONFIG.models.some((m) => m.id === s.model) ? s.model : CONFIG.defaultModel, remember: s.remember !== false };
+    const chosen = CONFIG.models.some((m) => m.id === s.model);
+    return { model: chosen ? s.model : CONFIG.defaultModel, modelChosen: chosen, remember: s.remember !== false };
   } catch {
-    return { model: CONFIG.defaultModel, remember: true };
+    return { model: CONFIG.defaultModel, modelChosen: false, remember: true };
   }
 }
 export function saveSettings(s) {
-  localStorage.setItem(CONFIG.settingsKey, JSON.stringify({ model: s.model, remember: s.remember }));
+  // 모델은 선생님이 직접 고른 경우에만 저장한다(고르지 않았으면 늘 현재 기본 모델을 쓴다)
+  localStorage.setItem(CONFIG.settingsKey, JSON.stringify({ model: s.modelChosen ? s.model : undefined, remember: s.remember }));
 }
 
 export function download(name, blob) {

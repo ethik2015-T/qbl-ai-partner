@@ -89,6 +89,7 @@ for (const m of CONFIG.models) {
 $('modelSelect').value = settings.model;
 $('modelSelect').addEventListener('change', () => {
   settings.model = $('modelSelect').value;
+  settings.modelChosen = true;
   saveSettings(settings);
 });
 $('settingsBtn').addEventListener('click', () => {
@@ -246,6 +247,12 @@ async function send(text) {
 
 async function request() {
   if (busy) return;
+  // 보낼 질문이 없으면(마지막이 AI 답변이면) 요청하지 않는다: 요청은 늘 선생님 메시지로 끝나야 한다
+  if (state.msgs.at(-1)?.role !== 'user') {
+    clearErrorBox();
+    noteLine('보낼 질문이 없습니다. 메시지를 입력하거나 빠른 답변을 눌러 주세요.');
+    return;
+  }
   clearErrorBox();
   busy = true;
   updateButtons();
@@ -305,9 +312,14 @@ async function request() {
         showErrorBox(lastError);
       }
     } else {
+      // 일부만 받은 답변은 화면에만 남기고 기록에는 넣지 않는다 → 「다시 보내기」가 같은 질문을 다시 보낸다
       if (text.trim()) {
         renderAssistant(el, text);
-        finishReply(text);
+        el.classList.add('partial');
+        const tag = document.createElement('div');
+        tag.className = 'partial-label';
+        tag.textContent = '오류로 끊긴 답변 (대화 기록에는 남지 않습니다)';
+        el.prepend(tag);
       } else el.remove();
       failed = true;
       lastError = friendlyError(e);

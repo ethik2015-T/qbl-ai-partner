@@ -75,6 +75,8 @@ a { color: var(--blue); }
 .bubble { max-width: 92%; padding: 12px 14px; border-radius: 12px; overflow-wrap: anywhere; }
 .bubble.ai { align-self: flex-start; background: #f7f9fc; border: 1px solid var(--line); }
 .bubble.me { align-self: flex-end; background: var(--blue); color: #fff; white-space: pre-wrap; }
+.bubble.partial { opacity: .7; border-style: dashed; }
+.partial-label { font-size: 12px; font-weight: 700; color: var(--red); margin-bottom: 4px; }
 .bubble.greet { background: var(--blue-soft); border-color: #c9d6ee; font-weight: 600; }
 .bubble-step { display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue-dark); background: var(--blue-soft); border-radius: 6px; padding: 1px 8px; margin-bottom: 6px; }
 .thinking { color: var(--muted); font-style: italic; }
