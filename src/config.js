@@ -1,8 +1,6 @@
 // 앱 설정: 바꿀 일이 있으면 이 파일 한 곳만 고친다.
 export const CONFIG = {
   appName: '질문기반수업 AI 설계 파트너',
-  padletUrl: 'https://padlet.com/504_20teacher31/padlet-s024aqwmhlpudib0yrzf',
-  padletLabel: '성과나눔 체험부스 패들렛 열기 ↗',
   consoleKeyUrl: 'https://console.anthropic.com/settings/keys',
 
   models: [

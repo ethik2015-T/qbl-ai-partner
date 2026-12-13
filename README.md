@@ -7,7 +7,7 @@ STEP 7 최종 통합 문서를 Word(.docx) 파일로 저장하는 정적 웹앱�
 - 대화는 브라우저에 자동 저장되며, 백업 파일(.json)로 저장·불러오기 할 수 있습니다.
 - 요구사항: [docs/개발명세서_질문기반수업_AI설계파트너.md](docs/개발명세서_질문기반수업_AI설계파트너.md)
 - 지침 원문: `src/guidelines/middle.txt`(중학교판), `src/guidelines/high.txt`(고등학교판) — 고치지 않고 그대로 씁니다.
-- 바꿀 수 있는 설정(모델, 패들렛 주소, 글자 상한): `src/config.js`
+- 바꿀 수 있는 설정(모델, 글자 상한): `src/config.js`
 
 ## 개발
 

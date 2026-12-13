@@ -115,7 +115,7 @@ function pick(messages) {
   if (/세안/.test(text)) return { text: `[STEP 8/9 · 수업 지도안(세안)]\n1차시 세안입니다.\n\n[선생님 차례]\n확인해 주세요.`, stop: 'end_turn' };
   if (/제출|마무리/.test(text)) {
     return {
-      text: `[STEP 9/9 · Word 저장 · 제출]\n모든 단계를 마쳤습니다.\n\n[선생님 차례]\n오른쪽 '최종 통합 문서 Word로 저장' 버튼을 눌러 저장한 뒤 연수 패들렛에 올려 주세요.`,
+      text: `[STEP 9/9 · Word 저장 · 제출]\n모든 단계를 마쳤습니다.\n\n[선생님 차례]\n오른쪽 '최종 통합 문서 Word로 저장' 버튼을 눌러 Word 파일로 저장해 내용을 확인해 주세요.`,
       stop: 'end_turn',
     };
   }

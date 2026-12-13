@@ -505,7 +505,7 @@ $('backupLoad').addEventListener('change', async (e) => {
   route();
 });
 
-// ───────────── Word · 패들렛 ─────────────
+// ───────────── Word 저장 ─────────────
 $('wordSave').addEventListener('click', async () => {
   const md = findStep7(state.msgs);
   if (!md) return setMsg($('wordMsg'), '아직 STEP 7 최종 통합 문서가 없습니다. STEP 7까지 진행한 뒤 눌러 주세요.', 'err');
@@ -513,13 +513,11 @@ $('wordSave').addEventListener('click', async () => {
     const blob = await makeDocx(md);
     const name = `질문기반수업_${safeFileName(firstTitle(md))}.docx`;
     download(name, blob);
-    setMsg($('wordMsg'), `${name} 파일을 내려받았습니다. 아래 패들렛에 올려 주세요.`, 'ok');
+    setMsg($('wordMsg'), `${name} 파일을 내려받았습니다. 파일을 열어 내용을 확인해 주세요.`, 'ok');
   } catch {
     setMsg($('wordMsg'), 'Word 파일을 만들지 못했습니다. 백업 파일을 저장해 두고 다시 시도해 주세요.', 'err');
   }
 });
-$('padletLink').href = CONFIG.padletUrl;
-$('padletLink').textContent = CONFIG.padletLabel;
 
 window.addEventListener('beforeunload', (e) => {
   if (busy) e.preventDefault();
