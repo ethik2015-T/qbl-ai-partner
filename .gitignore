@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+.claude/
+# 선생님 설계 결과물 예시는 공개 저장소에 올리지 않는다
+docs/참고_Word출력예시.docx
+tests/fixtures/sample.docx
